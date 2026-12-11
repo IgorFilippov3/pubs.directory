@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pubs — Directory of Medium Publications</title>
+<meta name="description" content="Find Medium publications to read or write for. Search 4,000+ active publications by name and filter by topic: AI, programming, startups, writing and more.">
+<link rel="canonical" href="https://pubs.directory/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23242424'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' font-weight='700' text-anchor='middle' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="og.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pubs">
+<meta property="og:url" content="https://pubs.directory/">
+<meta property="og:title" content="Pubs — Directory of Medium Publications">
+<meta property="og:description" content="Find Medium publications to read or write for. 4,000+ active publications, searchable by name and topic.">
+<meta property="og:image" content="https://pubs.directory/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pubs — Directory of Medium Publications">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pubs — Directory of Medium Publications">
+<meta name="twitter:description" content="Find Medium publications to read or write for. 4,000+ active publications, searchable by name and topic.">
+<meta name="twitter:image" content="https://pubs.directory/og.png">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Pubs",
+  "alternateName": "Pubs Directory",
+  "url": "https://pubs.directory/",
+  "description": "Unofficial, community-maintained directory of active Medium publications.",
+  "inLanguage": "en",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://pubs.directory/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+  :root {
+    --text: #242424;
+    --muted: #6b6b6b;
+    --border: #f2f2f2;
+    --line: #e6e6e6;
+    --pill: #f2f2f2;
+    --accent: #1a8917;
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); background: #fff; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+
+  header.top { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 10; }
+  .top-inner { max-width: 1192px; margin: 0 auto; padding: 0 24px; height: 57px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--serif); font-weight: 700; font-size: 24px; letter-spacing: -0.5px; }
+  .top-link { font-size: 14px; color: var(--muted); }
+  .top-link:hover { color: var(--text); }
+  .top-actions { display: flex; align-items: center; gap: 20px; }
+  .gh-btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 100px; background: var(--text); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s; }
+  .gh-btn:hover { background: #000; }
+  .gh-btn .stars { display: inline-flex; align-items: center; gap: 4px; padding-left: 10px; margin-left: 2px; border-left: 1px solid rgba(255,255,255,.3); font-variant-numeric: tabular-nums; }
+  .gh-btn .stars[hidden] { display: none; }
+  @media (max-width: 600px) { .top-link { display: none; } }
+
+  .hero { border-bottom: 1px solid var(--text); background: #fff; }
+  .hero-inner { max-width: 1192px; margin: 0 auto; padding: 64px 24px 48px; }
+  .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 84px); line-height: 0.95; letter-spacing: -0.02em; margin: 0 0 24px; }
+  .hero p { font-size: 20px; line-height: 1.4; max-width: 560px; margin: 0; color: var(--text); }
+
+  main { max-width: 1192px; margin: 0 auto; padding: 32px 24px 96px; }
+
+  .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; position: sticky; top: 57px; background: #fff; padding: 16px 0; z-index: 5; border-bottom: 1px solid var(--border); }
+  .search { flex: 1 1 200px; display: flex; align-items: center; gap: 8px; background: #f9f9f9; border-radius: 20px; padding: 0 16px; height: 40px; }
+  .search svg { flex: none; color: var(--muted); }
+  .search input { border: 0; background: transparent; outline: none; font: inherit; font-size: 14px; width: 100%; color: var(--text); }
+  select { flex: none; width: 170px; font: inherit; font-size: 14px; height: 40px; border: 1px solid var(--line); border-radius: 20px; padding: 0 32px 0 16px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; appearance: none; cursor: pointer; color: var(--text); max-width: 100%; }
+  select:focus, .search:focus-within { outline: 2px solid var(--text); outline-offset: 1px; }
+
+  .controls, .meta { max-width: 100%; }
+  .meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); padding: 16px 0 0; }
+  .reset { background: none; border: 0; font: inherit; color: var(--accent); cursor: pointer; padding: 0; }
+  .reset[hidden] { display: none; }
+
+  #list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 24px; }
+  @media (max-width: 1000px) { #list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { #list { grid-template-columns: 1fr; gap: 16px; } }
+  .card { position: relative; display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: #fff; transition: box-shadow .15s, border-color .15s, transform .15s; min-height: 200px; }
+  .card:hover { border-color: #d0d0d0; box-shadow: 0 4px 16px rgba(0,0,0,.06); transform: translateY(-2px); }
+  .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .avatar { width: 40px; height: 40px; border-radius: 6px; flex: none; display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 20px; color: #fff; }
+  .host { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card h2 { font-family: var(--sans); font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 12px; word-break: break-word; }
+  .card h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+  .card h2 a:hover { text-decoration: underline; }
+  .card-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
+  .tag { font-size: 12px; background: var(--pill); border: 0; border-radius: 100px; padding: 5px 10px; cursor: pointer; color: var(--text); font-family: inherit; }
+  .tag:hover { background: #e8e8e8; }
+  .tag.active { background: var(--text); color: #fff; }
+  .date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  .empty { grid-column: 1 / -1; text-align: center; padding: 64px 0; color: var(--muted); font-family: var(--serif); font-size: 20px; }
+  #sentinel { height: 1px; }
+
+  footer { border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .foot-inner { max-width: 1192px; margin: 0 auto; padding: 24px; }
+  footer a { text-decoration: underline; }
+
+  .dd { position: relative; flex: none; }
+  .dd-btn { width: 190px; height: 40px; border: 1px solid var(--line); border-radius: 20px; padding: 0 32px 0 16px; text-align: left; font: inherit; font-size: 14px; color: var(--text); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  .dd-btn.has { border-color: var(--text); }
+  .dd-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+  .dd-panel { position: absolute; top: calc(100% + 8px); left: 0; width: 280px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.12); z-index: 20; overflow: hidden; }
+  .dd-panel[hidden] { display: none; }
+  .dd-panel input[type=search] { width: 100%; border: 0; border-bottom: 1px solid var(--border); padding: 14px 16px; font: inherit; font-size: 14px; outline: none; }
+  .dd-list { max-height: 340px; overflow-y: auto; padding: 6px 0; }
+  .dd-item { display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 14px; cursor: pointer; }
+  .dd-item:hover { background: #f9f9f9; }
+  .dd-item input { accent-color: var(--text); width: 16px; height: 16px; margin: 0; cursor: pointer; }
+  .dd-name { flex: 1; }
+  .dd-item.on .dd-name { font-weight: 600; }
+  .dd-count { color: var(--muted); font-size: 12px; }
+  .dd-empty { padding: 12px 16px; font-size: 14px; color: var(--muted); }
+
+  .chips { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chips[hidden] { display: none; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; background: var(--text); color: #fff; border: 0; border-radius: 100px; padding: 6px 10px 6px 12px; cursor: pointer; }
+  .chip span { font-size: 15px; line-height: 1; opacity: .7; }
+  .chip:hover span { opacity: 1; }
+  .mode { display: inline-flex; border: 1px solid var(--line); border-radius: 100px; padding: 2px; margin-right: 4px; }
+  .mode button { font: inherit; font-size: 12px; border: 0; background: none; border-radius: 100px; padding: 4px 10px; cursor: pointer; color: var(--muted); }
+  .mode button.on { background: var(--pill); color: var(--text); }
+
+  @media (max-width: 600px) {
+    .hero-inner { padding: 40px 24px 32px; }
+    .hero p { font-size: 17px; }
+    select, .dd { flex: 1 1 140px; width: auto; }
+    .dd-btn { width: 100%; }
+    .dd-panel { width: min(280px, calc(100vw - 48px)); }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="./">Pubs</a>
+    <div class="top-actions">
+      <a class="top-link" href="https://github.com/USERNAME/pubs#adding-a-publication" target="_blank" rel="noopener">Add a publication</a>
+      <a class="gh-btn" href="https://github.com/USERNAME/pubs" target="_blank" rel="noopener" aria-label="Star Pubs on GitHub">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>Star on GitHub</span><span class="stars" id="gh-stars" hidden>★ <span id="gh-count"></span></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Find Medium publications<br>to read or write for</h1>
+    <p>An open directory of 4,000+ active Medium publications. Search by name or browse by topic.</p>
+  </div>
+</section>
+
+<main>
+  <div class="controls">
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search publications" autocomplete="off" aria-label="Search publications">
+    </label>
+    <div class="dd" id="dd">
+      <button class="dd-btn" id="dd-btn" type="button" aria-haspopup="true" aria-expanded="false"><span id="dd-label">All topics</span></button>
+      <div class="dd-panel" id="dd-panel" hidden>
+        <input id="dd-q" type="search" placeholder="Find a topic" autocomplete="off" aria-label="Find a topic">
+        <div class="dd-list" id="dd-list"></div>
+      </div>
+    </div>
+    <select id="sort" aria-label="Sort">
+      <option value="priority">Most relevant</option>
+      <option value="name">A–Z</option>
+      <option value="lastmod">Recently updated</option>
+    </select>
+    <div class="chips" id="chips" hidden></div>
+  </div>
+
+  <div class="meta">
+    <span id="count">Loading…</span>
+    <button class="reset" id="reset" hidden>Clear filters</button>
+  </div>
+
+  <div id="list"></div>
+  <div id="sentinel"></div>
+</main>
+
+<footer>
+  <div class="foot-inner">Unofficial community project, not affiliated with Medium. Tags are generated automatically and may be inaccurate. Open source on <a href="https://github.com/USERNAME/pubs" target="_blank" rel="noopener">GitHub</a>: <a href="https://github.com/USERNAME/pubs#adding-a-publication" target="_blank" rel="noopener">add a publication</a> or fix tags via pull request.</div>
+</footer>
+
+<script>
+(() => {
+  const DATA_URL = 'publications-tagged.json';
+  const PAGE = 42;
+  const COLORS = ['#1a8917', '#0f730c', '#d97706', '#2563eb', '#7c3aed', '#db2777', '#0891b2', '#475569', '#b45309', '#15803d'];
+
+  const $ = id => document.getElementById(id);
+  const qEl = $('q'), sortEl = $('sort'), list = $('list'), countEl = $('count'), resetEl = $('reset');
+  const dd = $('dd'), ddBtn = $('dd-btn'), ddLabel = $('dd-label'), ddPanel = $('dd-panel'), ddQ = $('dd-q'), ddList = $('dd-list'), chips = $('chips');
+
+  let all = [], base = [], filtered = [], shown = 0;
+  const selected = new Set();
+  let mode = 'all'; // 'all' = AND, 'any' = OR
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const color = s => COLORS[[...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % COLORS.length];
+  const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+  function card(p) {
+    const host = p.url.replace(/^https?:\/\//, '');
+    return `<article class="card">
+      <div class="card-head">
+        <span class="avatar" style="background:${color(p.slug || p.url)}">${esc((p.name || '?')[0])}</span>
+        <span class="host">${esc(host)}</span>
+      </div>
+      <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></h2>
+      <div class="card-foot">
+        <div class="tags">${p.tags.map(t => `<button class="tag${selected.has(t) ? ' active' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        ${p.lastmod ? `<span class="date">Updated ${fmtDate(p.lastmod)}</span>` : ''}
+      </div>
+    </article>`;
+  }
+
+  function renderMore() {
+    if (shown >= filtered.length) return;
+    list.insertAdjacentHTML('beforeend', filtered.slice(shown, shown + PAGE).map(card).join(''));
+    shown += PAGE;
+  }
+
+  const matchTags = p => !selected.size || (mode === 'all'
+    ? [...selected].every(t => p.tags.includes(t))
+    : p.tags.some(t => selected.has(t)));
+
+  // Tag list in dropdown with counts for the current result set
+  function renderTagList() {
+    const pool = mode === 'all' ? filtered : base;
+    const counts = {};
+    for (const p of pool) for (const t of p.tags) counts[t] = (counts[t] || 0) + 1;
+    const f = ddQ.value.trim().toLowerCase();
+
+    const tags = [...new Set([...selected, ...Object.keys(counts)])]
+      .filter(t => !f || t.includes(f))
+      .sort((a, b) => (selected.has(b) - selected.has(a)) || ((counts[b] || 0) - (counts[a] || 0)) || a.localeCompare(b));
+
+    ddList.innerHTML = tags.length
+      ? tags.map(t => `<label class="dd-item${selected.has(t) ? ' on' : ''}">
+          <input type="checkbox" value="${esc(t)}"${selected.has(t) ? ' checked' : ''}>
+          <span class="dd-name">${esc(t)}</span><span class="dd-count">${counts[t] || 0}</span>
+        </label>`).join('')
+      : '<div class="dd-empty">No topics</div>';
+  }
+
+  function renderSelection() {
+    ddLabel.textContent = selected.size === 0 ? 'All topics'
+      : selected.size === 1 ? [...selected][0]
+      : `${selected.size} topics`;
+    ddBtn.classList.toggle('has', selected.size > 0);
+
+    chips.hidden = selected.size === 0;
+    chips.innerHTML = selected.size ? `
+      ${selected.size > 1 ? `<div class="mode" role="group" aria-label="Match">
+        <button data-mode="all" class="${mode === 'all' ? 'on' : ''}">Match all</button>
+        <button data-mode="any" class="${mode === 'any' ? 'on' : ''}">Match any</button>
+      </div>` : ''}
+      ${[...selected].map(t => `<button class="chip" data-tag="${esc(t)}">${esc(t)}<span aria-hidden="true">×</span></button>`).join('')}` : '';
+  }
+
+  function apply() {
+    const q = qEl.value.trim().toLowerCase();
+    const sort = sortEl.value;
+
+    base = q ? all.filter(p => p._search.includes(q)) : all;
+    filtered = base.filter(matchTags);
+
+    filtered.sort(
+      sort === 'name' ? (a, b) => a.name.localeCompare(b.name) :
+      sort === 'lastmod' ? (a, b) => b.lastmod.localeCompare(a.lastmod) || a.name.localeCompare(b.name) :
+      (a, b) => b.priority - a.priority || b.lastmod.localeCompare(a.lastmod) || a.name.localeCompare(b.name));
+
+    list.innerHTML = filtered.length ? '' : '<div class="empty">No publications found.</div>';
+    shown = 0;
+    renderMore();
+    renderSelection();
+    if (!ddPanel.hidden) renderTagList();
+
+    countEl.textContent = `${filtered.length.toLocaleString('en-US')} of ${all.length.toLocaleString('en-US')} publications`;
+    resetEl.hidden = !q && !selected.size;
+
+    const params = new URLSearchParams();
+    if (q) params.set('q', qEl.value.trim());
+    if (selected.size) params.set('tags', [...selected].join(','));
+    if (selected.size > 1 && mode === 'any') params.set('mode', 'any');
+    if (sort !== 'priority') params.set('sort', sort);
+    history.replaceState(null, '', params.toString() ? `?${params}` : location.pathname);
+  }
+
+  function toggleTag(t) {
+    selected.has(t) ? selected.delete(t) : selected.add(t);
+    apply();
+  }
+
+  function openDd(open) {
+    ddPanel.hidden = !open;
+    ddBtn.setAttribute('aria-expanded', open);
+    if (open) { ddQ.value = ''; renderTagList(); ddQ.focus(); }
+  }
+
+  qEl.addEventListener('input', debounce(apply, 250));
+  sortEl.addEventListener('change', apply);
+  resetEl.addEventListener('click', () => { qEl.value = ''; selected.clear(); apply(); });
+
+  ddBtn.addEventListener('click', () => openDd(ddPanel.hidden));
+  ddQ.addEventListener('input', renderTagList);
+  ddList.addEventListener('change', e => e.target.matches('input') && toggleTag(e.target.value));
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) openDd(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ddPanel.hidden) { openDd(false); ddBtn.focus(); } });
+
+  chips.addEventListener('click', e => {
+    const m = e.target.closest('[data-mode]');
+    if (m) { mode = m.dataset.mode; apply(); return; }
+    const c = e.target.closest('.chip');
+    if (c) toggleTag(c.dataset.tag);
+  });
+
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.tag');
+    if (b) toggleTag(b.dataset.tag);
+  });
+
+  // GitHub star count (unauthenticated API, fails silently)
+  const repoPath = new URL(document.querySelector('.gh-btn').href).pathname.slice(1);
+  fetch(`https://api.github.com/repos/${repoPath}`)
+    .then(r => r.ok ? r.json() : null)
+    .then(r => {
+      if (!r || typeof r.stargazers_count !== 'number') return;
+      $('gh-count').textContent = r.stargazers_count.toLocaleString('en-US');
+      $('gh-stars').hidden = false;
+    })
+    .catch(() => {});
+
+  new IntersectionObserver(es => es[0].isIntersecting && renderMore(), { rootMargin: '800px' }).observe($('sentinel'));
+
+  fetch(DATA_URL)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      all = data.map(p => ({ ...p, tags: p.tags || [], name: p.name || p.slug || p.url, lastmod: p.lastmod || '', priority: p.priority || 0,
+        _search: `${p.name} ${p.slug} ${p.url}`.toLowerCase() }));
+      const params = new URLSearchParams(location.search);
+      qEl.value = params.get('q') || '';
+      (params.get('tags') || params.get('tag') || '').split(',').filter(Boolean).forEach(t => selected.add(t));
+      if (params.get('mode') === 'any') mode = 'any';
+      if (params.get('sort')) sortEl.value = params.get('sort');
+      apply();
+    })
+    .catch(err => {
+      countEl.textContent = '';
+      list.innerHTML = `<div class="empty">Could not load ${DATA_URL}.<br><small>Open the page via a local server, e.g. <code>npx serve</code>.</small></div>`;
+      console.error(err);
+    });
+})();
+</script>
+</body>
+</html>
